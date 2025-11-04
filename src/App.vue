@@ -1,11 +1,13 @@
-<script setup lang="ts"></script>
-
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <main class="bg-base-200 h-screen w-screen flex flex-col">
+    <nav class="navbar bg-base-100">
+      <span class="text-xl">daisy-perf-test</span>
+    </nav>
+    <div class="p-4 overflow-y-auto">
+      <TestList />
+    </div>
+  </main>
 </template>
-
-<style scoped></style>
+<script setup lang="ts">
+import TestList from './components/TestList.vue';
+</script>
