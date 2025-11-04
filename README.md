@@ -1,48 +1,29 @@
 # daisy-perf-test
 
-This template should help get you started developing with Vue 3 in Vite.
+A basic Vue 3 app to test CSS selector performance degredation in daisyui
 
-## Recommended IDE Setup
+## Running
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+1. Install dependencies with `bun install`/`npm install`
+2. Start dev server with `bun run --bun dev`/`npm run dev`
+3. Follow the displayed instructions to perform the test
 
-## Recommended Browser Setup
+## Results
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+My test results can be found at [results/](results/)
 
-## Type Support for `.vue` Imports in TS
+We use the total for all selectors time as the benchmark, shuffling a list of 100 cards.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-bun install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-bun dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-bun run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-bun lint
-```
+| Version          | Time   | Diff (ms) | Diff %   |
+| ---------------- | ------ | --------- | -------- |
+| 5.0.0 (baseline) | 7.259  | 0         | 0.00%    |
+| 5.0.25           | 7.489  | + 0.23    | + 3.17%  |
+| 5.0.28           | 7.905  | + 0.646   | + 8.90%  |
+| 5.0.29           | 7.669  | + 0.41    | + 5.65%  |
+| 5.0.30           | 9.287  | + 2.028   | + 27.94% |
+| 5.0.31           | 9.67   | + 2.411   | + 33.21% |
+| 5.0.32           | 12.401 | + 5.142   | + 70.84% |
+| 5.0.35           | 12.022 | + 4.763   | + 65.62% |
+| 5.0.55           | 12.651 | + 5.392   | + 74.28% |
+| 5.1.0            | 12.433 | + 5.174   | + 71.28% |
+| 5.4.3            | 12.599 | + 5.34    | + 73.56% |
